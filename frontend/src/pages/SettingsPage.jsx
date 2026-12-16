@@ -13,7 +13,7 @@ const DEFAULT_NOTIFICATIONS = {
 
 export default function SettingsPage() {
   const navigate = useNavigate();
-  const { signOut } = useAuth();
+  const { signOut, fetchWithAuth } = useAuth();
 
   const [notifPrefs, setNotifPrefs] = useState(() => {
     try {
@@ -54,7 +54,6 @@ export default function SettingsPage() {
     if (!confirmed) return;
 
     try {
-      const { fetchWithAuth } = useAuth();
       const res = await fetchWithAuth("/user/me", {
         method: "DELETE",
       });

@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@contexts/AuthContext'
 import TitleBarComponent from './TitleBarComponent';
 
+const IS_DEMO = import.meta.env.MODE === 'demo';
+
 export default function PhoneAuthFormComponent() {
     const { loading, error, setError, otpSent, session, user, requestOtp, verifyOtp, signOut } = useAuth();
     const [phone, setPhone] = useState("");
@@ -42,8 +44,9 @@ export default function PhoneAuthFormComponent() {
             {/* title/heading */}
             {!session && (
                 <h1 className=" font-medium tracking-tight mb-8 text-neutral-200">
-                    Enter your phone number and we’ll text you a one‑time code
-                    to sign in or create an account.
+                    {IS_DEMO
+                        ? 'This is a demo, so no text is sent. Type any phone number to continue.'
+                        : 'Enter your phone number and we’ll text you a one‑time code to sign in or create an account.'}
                 </h1>
             )}
 
@@ -71,7 +74,7 @@ export default function PhoneAuthFormComponent() {
             {otpSent && !session && (
                 <form className="space-y-4 text-center flex flex-col items-center" onSubmit={onVerify}>
                     {error && <p className="text-red-400">{error}</p>}
-                    <p className= "text-green-300 max-w-80"> code sent! your phone should receive an 6 digit code shortly. </p>
+                    <p className= "text-green-300 max-w-80">{IS_DEMO ? 'Demo mode: no code was sent. Type any digits.' : 'code sent! your phone should receive an 6 digit code shortly.'}</p>
                     <input
                         inputMode="numeric"
                         pattern="[0-9]*"
