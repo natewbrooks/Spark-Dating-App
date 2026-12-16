@@ -11,6 +11,7 @@ export default function TitleBarComponent() {
         if (!isAuthenticated) {
             setViewerAge(null)
             setViewerUser(null)
+            return
         }
         const res = await fetchWithAuth(`/user/me`); 
         if (!res.ok) return;

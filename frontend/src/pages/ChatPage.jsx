@@ -4,6 +4,9 @@ import { useAuth } from "@contexts/AuthContext";
 import { useSocket } from "@contexts/SocketContext";
 import { LoadingWheel } from "@components/LoadingWheel";
 
+/** Stable ref, so it scrolls only when the keyed marker remounts for a new message. */
+const scrollToMarker = (el) => el?.scrollIntoView({ block: "nearest" });
+
 export default function ChatPage() {
   const { chatId } = useParams();
   const navigate = useNavigate();
@@ -199,6 +202,7 @@ export default function ChatPage() {
                 );
               })
             )}
+            <div key={messages.length} ref={scrollToMarker} />
           </div>
 
           <div className="mt-3 border-t border-neutral-800 pt-2">

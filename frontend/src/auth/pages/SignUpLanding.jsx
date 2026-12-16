@@ -10,7 +10,7 @@ export default function SignUpLanding() {
       {/* The styling applied to the main page image */}
       <div className="relative w-full overflow-hidden h-fit">
         <img
-          src="/signUpLandingCoupleImage.jpg" // online source - Photo by Pavel Danilyuk from Pexels: https://www.pexels.com/photo/man-and-woman-sitting-on-snow-holding-firecracker-6550298/
+          src={`${import.meta.env.BASE_URL}signUpLandingCoupleImage.jpg`} // online source - Photo by Pavel Danilyuk from Pexels: https://www.pexels.com/photo/man-and-woman-sitting-on-snow-holding-firecracker-6550298/
           alt="Couple sitting in the snow holding sparklers"
           className=" w-full h-full max-h-[400px] object-cover opacity-0 animate-fadeIn"
         />
@@ -28,7 +28,7 @@ export default function SignUpLanding() {
             {/* Spark "lighting boldt" logo */}
             <div className="flex items-center justify-center mb-10 opacity-0 animate-fadeIn">
               <img
-                src="/spark-logo-gold.svg"
+                src={`${import.meta.env.BASE_URL}spark-logo-gold.svg`}
                 alt="Spark logo"
                 className="h-40 w-40"
               />

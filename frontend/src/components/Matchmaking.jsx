@@ -3,6 +3,9 @@ import { useSocket } from "@contexts/SocketContext";
 import { useAuth } from "@contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 
+/** Stable ref, so it scrolls only when the keyed marker remounts for a new message. */
+const scrollToMarker = (el) => el?.scrollIntoView({ block: "nearest" });
+
 export function Matchmaking() {
   const { session, fetchWithAuth } = useAuth();
   const { socket, isConnected, emit, subscribe, unsubscribe } = useSocket();
@@ -666,6 +669,7 @@ export function Matchmaking() {
                   </span>
                 </div>
               )}
+              <div key={chatMessages.length} ref={scrollToMarker} />
             </div>
 
             {/* Message Input - matches ChatPage */}

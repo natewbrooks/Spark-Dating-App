@@ -18,11 +18,14 @@ import { LoadingWheel } from "@components/LoadingWheel.jsx";
 
 // Hook to check onboarding status
 function useOnboardingStatus() {
-  const { isAuthenticated, fetchWithAuth } = useAuth();
+  const { isAuthenticated, hydrated, fetchWithAuth } = useAuth();
   const [checking, setChecking] = useState(true);
   const [onboardingComplete, setOnboardingComplete] = useState(false);
 
   useEffect(() => {
+    // Until the stored session loads, a refresh would look signed out and lose its route.
+    if (!hydrated) return;
+
     if (!isAuthenticated) {
       setChecking(false);
       setOnboardingComplete(false);
@@ -67,7 +70,7 @@ function useOnboardingStatus() {
     return () => {
       mounted = false;
     };
-  }, [isAuthenticated, fetchWithAuth]);
+  }, [isAuthenticated, hydrated, fetchWithAuth]);
 
   return { checking, onboardingComplete };
 }
