@@ -374,5 +374,5 @@ document.body.classList.add("flex", "flex-col");
 document.getElementById("root").classList.add("min-h-0");
 document.body.insertAdjacentHTML(
   "afterbegin",
-  `<p role="note" class="bg-primary px-4 py-2 text-center text-xs text-darkest"><strong>Portfolio demo.</strong> No SMS is sent, matches are simulated, and nothing you type leaves your browser.</p>`
+  `<p role="note" class="bg-primary px-4 py-2 text-center text-xs text-darkest"><strong>Demo mode: the live backend is off.</strong> Spark normally matches real people who are online at the same time. Here you can try the whole app with simulated matches, and nothing you type leaves your browser.</p>`
 );
